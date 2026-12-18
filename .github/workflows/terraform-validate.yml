@@ -6,6 +6,9 @@ on:
       - 'tf-bootstrap/**'
       - '.github/workflows/terraform-validate.yml'
 
+permissions:
+  contents: read
+
 jobs:
 
   tofu-terraform-validate:
@@ -17,10 +20,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         
       - name: Setup OpenTofu
-        uses: opentofu/setup-opentofu@v1
+        uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f # v1
         with:
           tofu_version: '>1.6.0'  # Specify your desired OpenTofu version
 
@@ -34,13 +37,13 @@ jobs:
         run: tofu validate
 
       - name: Set up Python 3.8
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4
         with:
           python-version: 3.8
 
       - name: Test with Checkov
         id: checkov
-        uses: bridgecrewio/checkov-action@master
+        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12
         with:
           directory: ./tf-bootstrap
           framework: terraform
